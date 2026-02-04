@@ -1,0 +1,41 @@
+The Cool Kid Game – Phase 3 (No Polymorphism)
+
+This project implements the core classes of the Cool Kid Game in C++ without using polymorphism. This phase focuses on building the full structure of the game, implementing constructors and methods, and creating basic game logic.
+
+Classes
+
+Player:
+  Holds the player's name, current position, and their Token.
+  Important methods: rollNumberDie, rollOperationDie, move, getPosition, setPosition.
+
+Token:
+  Stores a single character symbol for the player.
+  Provides a display() method.
+
+NumberDie and OperationDie:
+  NumberDie returns a random value from 1 to 6.
+  OperationDie returns either '+' or '-'.
+
+Board:
+  Stores separate vectors of each space type.
+  Functions: initializeBoard, movePlayer, applySpaceEffect.
+  Contains EvenOddSpace, NumberSpace, ShortcutSpace, EndlessLoopSpace, and ExitSpace.
+
+Space Types:
+  Each space type is a concrete class with its own activate() method.
+  EvenOddSpace: uses NumberDie.
+  NumberSpace: uses OperationDie.
+  ShortcutSpace: jumps the player forward.
+  EndlessLoopSpace: moves the player backward.
+  ExitSpace: reached at the end of the board.
+
+Game:
+  Contains the Board, two Player objects, NumberDie, OperationDie.
+  Controls the game loop with start(), takeTurn(), checkWinner(), switchPlayer().
+
+Build and Run:
+  make
+  ./coolkidgame
+
+Testing:
+  Roll dice, move across the board, activate spaces, and confirm the win condition works.
